@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RF SERVICE - Ahli Service Android & iPhone Terpercaya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* 3D Background Styles */
+        .bg-3d-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            perspective: 1000px;
+        }
+        
+        .bg-3d-object {
+            position: absolute;
+            transform-style: preserve-3d;
+            opacity: 0.08;
+        }
+        
+        /* Floating Cubes */
+        .cube {
+            width: 80px;
+            height: 80px;
+            top: 15%;
+            left: 5%;
+            animation: floatCube 25s infinite ease-in-out;
+        }
+        
+        .cube::before,
+        .cube::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .cube::before {
+            transform: rotateY(90deg) translateZ(40px);
+        }
+        
+        .cube::after {
+            transform: rotateX(90deg) translateZ(40px);
+        }
+        
+        .cube2 {
+            width: 60px;
+            height: 60px;
+            bottom: 20%;
+            right: 8%;
+            animation: floatCube2 30s infinite ease-in-out;
+        }
+        
+        .cube2::before,
+        .cube2::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #4ECDC4, #FF6B6B);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .cube2::before {
+            transform: rotateY(90deg) translateZ(30px);
+        }
+        
+        .cube2::after {
+            transform: rotateX(90deg) translateZ(30px);
+        }
+        
+        /* Floating Spheres */
+        .sphere {
+            width: 100px;
+            height: 100px;
+            top: 40%;
+            right: 10%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #FF6B6B, rgba(255, 107, 107, 0.3));
+            animation: floatSphere 20s infinite ease-in-out;
+        }
+        
+        .sphere2 {
+            width: 70px;
+            height: 70px;
+            bottom: 30%;
+            left: 15%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #4ECDC4, rgba(78, 205, 196, 0.3));
+            animation: floatSphere2 22s infinite ease-in-out;
+        }
+        
+        /* Floating Pyramids */
+        .pyramid {
+            width: 0;
+            height: 0;
+            top: 25%;
+            left: 25%;
+            animation: floatPyramid 28s infinite ease-in-out;
+        }
+        
+        .pyramid::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 80px solid rgba(255, 107, 107, 0.3);
+            transform-origin: center bottom;
+            transform: rotateX(30deg);
+        }
+        
+        .pyramid2 {
+            width: 0;
+            height: 0;
+            bottom: 15%;
+            right: 25%;
+            animation: floatPyramid2 32s infinite ease-in-out;
+        }
+        
+        .pyramid2::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 30px solid transparent;
+            border-right: 30px solid transparent;
+            border-bottom: 60px solid rgba(78, 205, 196, 0.3);
+            transform-origin: center bottom;
+            transform: rotateX(30deg);
+        }
+        
+        /* Floating Rings */
+        .ring {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            left: 20%;
+            border-radius: 50%;
+            border: 15px solid rgba(255, 107, 107, 0.3);
+            animation: floatRing 35s infinite ease-in-out;
+        }
+        
+        .ring2 {
+            width: 90px;
+            height: 90px;
+            bottom: 40%;
+            right: 15%;
+            border-radius: 50%;
+            border: 12px solid rgba(78, 205, 196, 0.3);
+            animation: floatRing2 40s infinite ease-in-out;
+        }
+        
+        /* 3D Animations */
+        @keyframes floatCube {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) rotateX(0) rotateY(0) rotateZ(0);
+            }
+            25% {
+                transform: translate3d(50px, -30px, 100px) rotateX(90deg) rotateY(90deg) rotateZ(45deg);
+            }
+            50% {
+                transform: translate3d(-30px, 50px, -50px) rotateX(180deg) rotateY(180deg) rotateZ(90deg);
+            }
+            75% {
+                transform: translate3d(40px, 20px, 80px) rotateX(270deg) rotateY(270deg) rotateZ(135deg);
+            }
+        }
+        
+        @keyframes floatCube2 {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) rotateX(0) rotateY(0) rotateZ(0);
+            }
+            33% {
+                transform: translate3d(-40px, 30px, -70px) rotateX(120deg) rotateY(120deg) rotateZ(60deg);
+            }
+            66% {
+                transform: translate3d(30px, -40px, 60px) rotateX(240deg) rotateY(240deg) rotateZ(120deg);
+            }
+        }
+        
+        @keyframes floatSphere {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            50% {
+                transform: translate3d(-60px, 40px, 90px) scale(1.2);
+            }
+        }
+        
+        @keyframes floatSphere2 {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            50% {
+                transform: translate3d(50px, -30px, -80px) scale(0.8);
+            }
+        }
+        
+        @keyframes floatPyramid {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) rotateX(0) rotateY(0) rotateZ(0);
+            }
+            50% {
+                transform: translate3d(70px, -50px, 110px) rotateX(180deg) rotateY(180deg) rotateZ(90deg);
+            }
+        }
+        
+        @keyframes floatPyramid2 {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) rotateX(0) rotateY(0) rotateZ(0);
+            }
+            50% {
+                transform: translate3d(-50px, 40px, -90px) rotateX(180deg) rotateY(180deg) rotateZ(90deg);
+            }
+        }
+        
+        @keyframes floatRing {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) rotateX(0) rotateY(0) rotateZ(0);
+            }
+            25% {
+                transform: translate3d(-40px, 30px, 70px) rotateX(90deg) rotateY(90deg) rotateZ(45deg);
+            }
+            50% {
+                transform: translate3d(30px, -40px, -60px) rotateX(180deg) rotateY(180deg) rotateZ(90deg);
+            }
+            75% {
+                transform: translate3d(-30px, -20px, 50px) rotateX(270deg) rotateY(270deg) rotateZ(135deg);
+            }
+        }
+        
+        @keyframes floatRing2 {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) rotateX(0) rotateY(0) rotateZ(0);
+            }
+            50% {
+                transform: translate3d(40px, -30px, 80px) rotateX(180deg) rotateY(180deg) rotateZ(90deg);
+            }
+        }
+        
+        /* Parallax effect on scroll */
+        .parallax-element {
+            transition: transform 0.5s ease-out;
+        }
+        
+        /* Existing styles remain unchanged */
+        .gradient-bg {
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hover-scale {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.05);
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: .7;
+            }
+        }
+        
+        .animate-bounce-slow {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: bounce 2s infinite;
+        }
+        
+        .service-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .service-card:hover {
+            border-color: #FF6B6B;
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .booking-form {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #FF6B6B;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .feature-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover .feature-icon {
+            transform: rotate(15deg) scale(1.1);
+        }
+        
+        .loading-dots {
+            display: inline-block;
+        }
+        
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+        
+        @keyframes dots {
+            0%, 20% { content: ''; }
+            40% { content: '.'; }
+            60% { content: '..'; }
+            80%, 100% { content: '...'; }
+        }
+        
+        .price-tag {
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- 3D Background Elements -->
+    <div class="bg-3d-container">
+        <div class="bg-3d-object cube"></div>
+        <div class="bg-3d-object cube2"></div>
+        <div class="bg-3d-object sphere"></div>
+        <div class="bg-3d-object sphere2"></div>
+        <div class="bg-3d-object pyramid"></div>
+        <div class="bg-3d-object pyramid2"></div>
+        <div class="bg-3d-object ring"></div>
+        <div class="bg-3d-object ring2"></div>
+    </div>
+
+    <!-- WhatsApp Float Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/6281379689393?text=Halo%20RF%20SERVICE,%20saya%20mau%20tanya%20tentang%20service%20handphone" 
+           target="_blank" 
+           class="bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-all duration-300 hover-scale">
+            <i class="fab fa-whatsapp text-3xl"></i>
+        </a>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-gradient-to-r from-red-400 to-teal-400 p-2 rounded-lg">
+                        <i class="fas fa-tools text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold gradient-text">RF SERVICE</h1>
+                        <p class="text-xs text-gray-500">Ahli Service Handphone</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-red-500 font-medium">Beranda</a>
+                    <a href="#services" class="nav-link text-gray-700 hover:text-red-500 font-medium">Layanan</a>
+                    <a href="#booking" class="nav-link text-gray-700 hover:text-red-500 font-medium">Booking Service</a>
+                    <a href="#pricing" class="nav-link text-gray-700 hover:text-red-500 font-medium">Harga</a>
+                    <a href="#testimonials" class="nav-link text-gray-700 hover:text-red-500 font-medium">Testimoni</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-red-500 font-medium">Kontak</a>
+                </div>
+                <button class="md:hidden" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-2xl text-gray-700"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#home" class="block py-2 text-gray-700 hover:text-red-500 font-medium">Beranda</a>
+                <a href="#services" class="block py-2 text-gray-700 hover:text-red-500 font-medium">Layanan</a>
+                <a href="#booking" class="block py-2 text-gray-700 hover:text-red-500 font-medium">Booking Service</a>
+                <a href="#pricing" class="block py-2 text-gray-700 hover:text-red-500 font-medium">Harga</a>
+                <a href="#testimonials" class="block py-2 text-gray-700 hover:text-red-500 font-medium">Testimoni</a>
+                <a href="#contact" class="block py-2 text-gray-700 hover:text-red-500 font-medium">Kontak</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg text-white py-20 overflow-hidden relative">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6 animate-bounce-slow">
+                        Service Handphone <span class="text-yellow-300">Profesional</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl mb-8 opacity-90">
+                        RF SERVICE - Solusi Terpercaya untuk Android & iPhone Anda!
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#booking" class="bg-white text-red-500 px-8 py-4 rounded-full font-bold hover:bg-gray-100 transition hover-scale text-center shadow-lg">
+                            <i class="fas fa-calendar-check mr-2"></i>Booking Service Sekarang
+                        </a>
+                        <a href="tel:081379689393" class="border-4 border-white px-8 py-4 rounded-full font-bold hover:bg-white hover:text-red-500 transition text-center">
+                            <i class="fas fa-phone-alt mr-2"></i>Call: 0813-7968-9393
+                        </a>
+                    </div>
+                    <div class="mt-8 flex items-center space-x-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-300"></i>
+                            <i class="fas fa-star text-yellow-300"></i>
+                            <i class="fas fa-star text-yellow-300"></i>
+                            <i class="fas fa-star text-yellow-300"></i>
+                            <i class="fas fa-star text-yellow-300"></i>
+                        </div>
+                        <span class="text-lg font-semibold">500+ Pelanggan Puas</span>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center relative">
+                    <div class="relative">
+                        <i class="fas fa-mobile-alt text-9xl animate-pulse-slow"></i>
+                        <i class="fas fa-tools text-6xl absolute -bottom-4 -right-4 text-yellow-300 animate-bounce-slow" style="animation-delay: 0.5s;"></i>
+                        <div class="absolute -top-4 -left-4 bg-white text-red-500 px-3 py-1 rounded-full font-bold animate-pulse">
+                            24/7
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="#F9FAFB"/>
+            </svg>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="bg-red-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 feature-icon">
+                        <i class="fas fa-shield-alt text-3xl text-red-500"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Garansi Resmi</h3>
+                    <p class="text-gray-600">Garansi service hingga 3 bulan</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-teal-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 feature-icon">
+                        <i class="fas fa-clock text-3xl text-teal-500"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Cepat & Tepat</h3>
+                    <p class="text-gray-600">Service hanya 30-60 menit</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-yellow-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 feature-icon">
+                        <i class="fas fa-tag text-3xl text-yellow-500"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Harga Terjangkau</h3>
+                    <p class="text-gray-600">Kualitas terbaik, harga bersaing</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-purple-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 feature-icon">
+                        <i class="fas fa-users text-3xl text-purple-500"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Teknisi Ahli</h3>
+                    <p class="text-gray-600">Sertifikat resmi & berpengalaman</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Layanan RF SERVICE</h2>
+                <p class="text-xl text-gray-600">Kami ahli dalam segala jenis kerusakan handphone</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-center mb-4">
+                        <div class="bg-red-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 feature-icon">
+                            <i class="fas fa-mobile-alt text-4xl text-red-500"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Ganti LCD</h3>
+                        <div class="price-tag">Mulai Rp 200K</div>
+                    </div>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Layar pecah</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Touchscreen error</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Layar bergaris</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Display blank</li>
+                    </ul>
+                    <div class="mt-4 flex justify-center space-x-2">
+                        <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-sm font-semibold">iPhone</span>
+                        <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-semibold">Android</span>
+                    </div>
+                </div>
+                <!-- Service Card 2 -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-center mb-4">
+                        <div class="bg-teal-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 feature-icon">
+                            <i class="fas fa-battery-full text-4xl text-teal-500"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Ganti Baterai</h3>
+                        <div class="price-tag">Mulai Rp 150K</div>
+                    </div>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Baterai boros</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Cepat panas</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Tidak bisa ngecas</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Kembung</li>
+                    </ul>
+                    <div class="mt-4 flex justify-center space-x-2">
+                        <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-sm font-semibold">iPhone</span>
+                        <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-semibold">Android</span>
+                    </div>
+                </div>
+                <!-- Service Card 3 -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-center mb-4">
+                        <div class="bg-yellow-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 feature-icon">
+                            <i class="fas fa-microchip text-4xl text-yellow-500"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Service IC</h3>
+                        <div class="price-tag">Mulai Rp 300K</div>
+                    </div>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Mati total</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Bootloop</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>IC power</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Short circuit</li>
+                    </ul>
+                    <div class="mt-4 flex justify-center space-x-2">
+                        <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-sm font-semibold">iPhone</span>
+                        <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-semibold">Android</span>
+                    </div>
+                </div>
+                <!-- Service Card 4 -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-center mb-4">
+                        <div class="bg-purple-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 feature-icon">
+                            <i class="fas fa-camera text-4xl text-purple-500"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Ganti Kamera</h3>
+                        <div class="price-tag">Mulai Rp 250K</div>
+                    </div>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Kamera depan rusak</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Kamera belakang error</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Hasil blur</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Black screen</li>
+                    </ul>
+                    <div class="mt-4 flex justify-center space-x-2">
+                        <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-sm font-semibold">iPhone</span>
+                        <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-semibold">Android</span>
+                    </div>
+                </div>
+                <!-- Service Card 5 -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-center mb-4">
+                        <div class="bg-indigo-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 feature-icon">
+                            <i class="fas fa-volume-up text-4xl text-indigo-500"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Service Audio</h3>
+                        <div class="price-tag">Mulai Rp 100K</div>
+                    </div>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Speaker mati</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Mic tidak berfungsi</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Jack audio rusak</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Suara kecil</li>
+                    </ul>
+                    <div class="mt-4 flex justify-center space-x-2">
+                        <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-sm font-semibold">iPhone</span>
+                        <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-semibold">Android</span>
+                    </div>
+                </div>
+                <!-- Service Card 6 -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-center mb-4">
+                        <div class="bg-pink-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 feature-icon">
+                            <i class="fas fa-code text-4xl text-pink-500"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Software</h3>
+                        <div class="price-tag">Mulai Rp 75K</div>
+                    </div>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Install ulang OS</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Lupa password</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Virus malware</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Upgrade iOS/Android</li>
+                    </ul>
+                    <div class="mt-4 flex justify-center space-x-2">
+                        <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-sm font-semibold">iPhone</span>
+                        <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-semibold">Android</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Booking Section -->
+    <section id="booking" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Booking Service Online</h2>
+                <p class="text-xl text-gray-600">Isi form di bawah untuk memesan layanan RF SERVICE</p>
+            </div>
+            <div class="max-w-3xl mx-auto">
+                <form id="bookingForm" class="booking-form rounded-2xl p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Nama Lengkap -->
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2">
+                                <i class="fas fa-user mr-2 text-red-500"></i>Nama Lengkap
+                            </label>
+                            <input type="text" id="fullName" required
+                                   class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-red-500 transition"
+                                   placeholder="Masukkan nama Anda">
+                        </div>
+                        <!-- Nomor HP -->
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2">
+                                <i class="fas fa-phone mr-2 text-red-500"></i>Nomor WhatsApp
+                            </label>
+                            <input type="tel" id="phoneNumber" required placeholder="0813-7968-9393"
+                                   class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-red-500 transition">
+                        </div>
+                        <!-- Email -->
+                        <div class="md:col-span-2">
+                            <label class="block text-gray-700 font-bold mb-2">
+                                <i class="fas fa-envelope mr-2 text-red-500"></i>Email
+                            </label>
+                            <input type="email" id="email" required
+                                   class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-red-500 transition"
+                                   placeholder="rockyluna27@gmail.com">
+                        </div>
+                        <!-- Tipe Handphone -->
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2">
+                                <i class="fas fa-mobile-alt mr-2 text-red-500"></i>Tipe Handphone
+                            </label>
+                            <select id="phoneType" required onchange="updatePhoneModels()"
+                                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-red-500 transition">
+                                <option value="">Pilih Tipe</option>
+                                <option value="iphone">iPhone</option>
+                                <option value="android">Android</option>
+                            </select>
+                        </div>
+                        <!-- Model Handphone -->
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2">
+                                <i class="fas fa-tag mr-2 text-red-500"></i>Model Handphone
+                            </label>
+                            <select id="phoneModel" required
+                                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-red-500 transition">
+                                <option value="">Pilih Model</option>
+                            </select>
+                        </div>
+                        <!-- Jenis Kerusakan -->
+                        <div class="md:col-span-2">
+                            <label class="block text-gray-700 font-bold mb-4">
+                                <i class="fas fa-tools mr-2 text-red-500"></i>Jenis Kerusakan (Pilih minimal 1)
+                            </label>
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                                <label class="flex items-center space-x-2 cursor-pointer bg-gray-50 p-3 rounded-lg hover:bg-red-50 transition">
+                                    <input type="checkbox" name="damageType" value="lcd" class="form-checkbox text-red-500 w-5 h-5">
+                                    <span class="font-medium">LCD/Layar</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer bg-gray-50 p-3 rounded-lg hover:bg-red-50 transition">
+                                    <input type="checkbox" name="damageType" value="battery" class="form-checkbox text-red-500 w-5 h-5">
+                                    <span class="font-medium">Baterai</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer bg-gray-50 p-3 rounded-lg hover:bg-red-50 transition">
+                                    <input type="checkbox" name="damageType" value="camera" class="form-checkbox text-red-500 w-5 h-5">
+                                    <span class="font-medium">Kamera</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer bg-gray-50 p-3 rounded-lg hover:bg-red-50 transition">
+                                    <input type="checkbox" name="damageType" value="audio" class="form-checkbox text-red-500 w-5 h-5">
+                                    <span class="font-medium">Audio/Speaker</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer bg-gray-50 p-3 rounded-lg hover:bg-red-50 transition">
+                                    <input type="checkbox" name="damageType" value="charging" class="form-checkbox text-red-500 w-5 h-5">
+                                    <span class="font-medium">Charging Port</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer bg-gray-50 p-3 rounded-lg hover:bg-red-50 transition">
+                                    <input type="checkbox" name="damageType" value="software" class="form-checkbox text-red-500 w-5 h-5">
+                                    <span class="font-medium">Software</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer bg-gray-50 p-3 rounded-lg hover:bg-red-50 transition">
+                                    <input type="checkbox" name="damageType" value="ic" class="form-checkbox text-red-500 w-5 h-5">
+                                    <span class="font-medium">IC/Motherboard</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer bg-gray-50 p-3 rounded-lg hover:bg-red-50 transition">
+                                    <input type="checkbox" name="damageType" value="other" class="form-checkbox text-red-500 w-5 h-5">
+                                    <span class="font-medium">Lainnya</span>
+                                </label>
+                            </div>
+                        </div>
+                        <!-- Deskripsi Kerusakan -->
+                        <div class="md:col-span-2">
+                            <label class="block text-gray-700 font-bold mb-2">
+                                <i class="fas fa-comment-alt mr-2 text-red-500"></i>Deskripsi Kerusakan
+                            </label>
+                            <textarea id="damageDescription" rows="4" required
+                                      class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-red-500 transition"
+                                      placeholder="Jelaskan secara detail kerusakan yang terjadi pada handphone Anda..."></textarea>
+                        </div>
+                        <!-- Tanggal Service -->
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2">
+                                <i class="fas fa-calendar mr-2 text-red-500"></i>Tanggal Service
+                            </label>
+                            <input type="date" id="serviceDate" required
+                                   class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-red-500 transition">
+                        </div>
+                        <!-- Waktu Service -->
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2">
+                                <i class="fas fa-clock mr-2 text-red-500"></i>Waktu Service
+                            </label>
+                            <select id="serviceTime" required
+                                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-red-500 transition">
+                                <option value="">Pilih Waktu</option>
+                                <option value="09:00">09:00 - 10:00</option>
+                                <option value="10:00">10:00 - 11:00</option>
+                                <option value="11:00">11:00 - 12:00</option>
+                                <option value="13:00">13:00 - 14:00</option>
+                                <option value="14:00">14:00 - 15:00</option>
+                                <option value="15:00">15:00 - 16:00</option>
+                                <option value="16:00">16:00 - 17:00</option>
+                                <option value="17:00">17:00 - 18:00</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- Submit Button -->
+                    <div class="mt-8 text-center">
+                        <button type="submit" id="submitBtn"
+                                class="bg-gradient-to-r from-red-500 to-teal-500 text-white px-10 py-4 rounded-full font-bold text-lg hover:shadow-xl transition hover-scale">
+                            <i class="fas fa-paper-plane mr-2"></i>Kirim Booking ke WhatsApp
+                        </button>
+                    </div>
+                </form>
+                <!-- Success Message -->
+                <div id="successMessage" class="hidden mt-6 bg-green-100 border-2 border-green-400 text-green-700 px-6 py-4 rounded-lg">
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-3xl mr-3"></i>
+                        <div>
+                            <p class="font-bold text-lg">Booking Berhasil!</p>
+                            <p>Kami akan segera menghubungi Anda via WhatsApp.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Daftar Harga Service</h2>
+                <p class="text-xl text-gray-600">Harga terjangkau dengan kualitas terbaik dari RF SERVICE</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- iPhone Pricing -->
+                <div class="bg-white rounded-2xl shadow-xl p-8 hover-scale">
+                    <div class="text-center mb-6">
+                        <div class="bg-gradient-to-r from-red-400 to-pink-400 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fab fa-apple text-white text-5xl"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-800">iPhone Service</h3>
+                        <p class="text-gray-600 mt-2">Specialist iPhone All Series</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center py-3 border-b border-gray-100">
+                            <div>
+                                <p class="font-semibold text-gray-800">Ganti LCD iPhone X/XS/11 Pro</p>
+                                <p class="text-sm text-gray-500">Original OLED Display</p>
+                            </div>
+                            <span class="price-tag">Rp 1.200K</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3 border-b border-gray-100">
+                            <div>
+                                <p class="font-semibold text-gray-800">Ganti LCD iPhone 12/13/14</p>
+                                <p class="text-sm text-gray-500">Super Retina XDR</p>
+                            </div>
+                            <span class="price-tag">Rp 1.800K</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3 border-b border-gray-100">
+                            <div>
+                                <p class="font-semibold text-gray-800">Ganti Baterai iPhone</p>
+                                <p class="text-sm text-gray-500">Original Battery</p>
+                            </div>
+                            <span class="price-tag">Rp 450K</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3 border-b border-gray-100">
+                            <div>
+                                <p class="font-semibold text-gray-800">Ganti Kamera iPhone</p>
+                                <p class="text-sm text-gray-500">Triple Camera Setup</p>
+                            </div>
+                            <span class="price-tag">Rp 600K</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3">
+                            <div>
+                                <p class="font-semibold text-gray-800">Software/Flashing</p>
+                                <p class="text-sm text-gray-500">iOS Update & Jailbreak</p>
+                            </div>
+                            <span class="price-tag">Rp 150K</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Android Pricing -->
+                <div class="bg-white rounded-2xl shadow-xl p-8 hover-scale">
+                    <div class="text-center mb-6">
+                        <div class="bg-gradient-to-r from-green-400 to-teal-400 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fab fa-android text-white text-5xl"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-800">Android Service</h3>
+                        <p class="text-gray-600 mt-2">All Android Brands</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center py-3 border-b border-gray-100">
+                            <div>
+                                <p class="font-semibold text-gray-800">Ganti LCD Samsung A Series</p>
+                                <p class="text-sm text-gray-500">Super AMOLED</p>
+                            </div>
+                            <span class="price-tag">Rp 600K</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3 border-b border-gray-100">
+                            <div>
+                                <p class="font-semibold text-gray-800">Ganti LCD Samsung S Series</p>
+                                <p class="text-sm text-gray-500">Dynamic AMOLED 2X</p>
+                            </div>
+                            <span class="price-tag">Rp 1.200K</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3 border-b border-gray-100">
+                            <div>
+                                <p class="font-semibold text-gray-800">Ganti Baterai Android</p>
+                                <p class="text-sm text-gray-500">High Capacity Battery</p>
+                            </div>
+                            <span class="price-tag">Rp 250K</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3 border-b border-gray-100">
+                            <div>
+                                <p class="font-semibold text-gray-800">Ganti Kamera Android</p>
+                                <p class="text-sm text-gray-500">Multi Camera System</p>
+                            </div>
+                            <span class="price-tag">Rp 350K</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3">
+                            <div>
+                                <p class="font-semibold text-gray-800">Software/Flashing</p>
+                                <p class="text-sm text-gray-500">Custom ROM & Root</p>
+                            </div>
+                            <span class="price-tag">Rp 100K</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <div class="bg-yellow-100 border-2 border-yellow-400 rounded-lg p-6 max-w-2xl mx-auto">
+                    <i class="fas fa-info-circle text-yellow-600 text-2xl mb-2"></i>
+                    <p class="text-yellow-800 font-semibold">
+                        Harga dapat berubah tergantung kondisi dan tipe handphone. 
+                        Gratis diagnosa untuk semua jenis kerusakan!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Apa Kata Pelanggan</h2>
+                <p class="text-xl text-gray-600">Kepuasan pelanggan adalah prioritas utama RF SERVICE</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Testimonial 1 -->
+                <div class="bg-gray-50 rounded-xl p-6 hover-scale">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/seed/user1/60/60" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Andi Wijaya</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "Service di RF SERVICE memang top! iPhone X saya yang LCD pecah sekarang 
+                        jadi seperti baru lagi. Harga juga terjangkau."
+                    </p>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="bg-gray-50 rounded-xl p-6 hover-scale">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/seed/user2/60/60" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Siti Nurhaliza</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "Samsung S21 saya bermasalah dengan baterai. Dibantu ganti di RF SERVICE, 
+                        sekarang baterai awet lagi. Pelayanan ramah dan cepat!"
+                    </p>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="bg-gray-50 rounded-xl p-6 hover-scale">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/seed/user3/60/60" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Budi Santoso</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "Rekomendasi banget! iPhone 13 Pro saya yang kamera belakang rusak 
+                        sekarang sudah normal. Teknisi profesional dan garansi resmi."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Hubungi RF SERVICE</h2>
+                <p class="text-xl text-gray-600">Kami siap membantu Anda 24 jam nonstop</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <!-- Contact Card 1 -->
+                <div class="bg-white rounded-xl shadow-lg p-8 text-center hover-scale">
+                    <div class="bg-red-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-map-marker-alt text-3xl text-red-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Alamat Service Center</h3>
+                    <p class="text-gray-600">
+                        Jl. Kesehatan 2 Rt.3 Rw.1 No.31 <br>
+                        Anggut Atas Ratu Samban <br>
+                        Bengkulu
+                    </p>
+                    <a href="#" class="inline-block mt-4 text-red-500 font-semibold hover:underline">
+                        <i class="fas fa-directions mr-1"></i>Lihat di Maps
+                    </a>
+                </div>
+                <!-- Contact Card 2 -->
+                <div class="bg-white rounded-xl shadow-lg p-8 text-center hover-scale">
+                    <div class="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-phone-alt text-3xl text-green-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Kontak Kami</h3>
+                    <p class="text-gray-600">
+                        <a href="tel:081379689393" class="hover:text-green-500 font-semibold">
+                            <i class="fab fa-whatsapp mr-1"></i>0813-7968-9393
+                        </a><br>
+                        <a href="mailto:rockyluna27@gmail.com" class="hover:text-green-500 font-semibold">
+                            <i class="fas fa-envelope mr-1"></i>rockyluna27@gmail.com
+                        </a>
+                    </p>
+                    <div class="mt-4">
+                        <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-semibold">
+                            Online 24 Jam
+                        </span>
+                    </div>
+                </div>
+                <!-- Contact Card 3 -->
+                <div class="bg-white rounded-xl shadow-lg p-8 text-center hover-scale">
+                    <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clock text-3xl text-blue-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Jam Operasional</h3>
+                    <p class="text-gray-600">
+                        <strong>Senin - Sabtu:</strong><br>
+                        09:00 - 21:00 WIB<br><br>
+                        <strong>Minggu & Hari Libur:</strong><br>
+                        10:00 - 18:00 WIB
+                    </p>
+                    <div class="mt-4">
+                        <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-semibold">
+                            Emergency Service Available
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <!-- Map Placeholder -->
+            <div class="mt-12 max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gray-300 h-96 flex items-center justify-center">
+                        <div class="text-center">
+                            <i class="fas fa-map-marked-alt text-6xl text-gray-500 mb-4"></i>
+                            <p class="text-gray-600 text-lg">-3.80111563991222, 102.26129368197903</p>
+                            <p class="text-gray-500 mt-2">RF Service, Jl. Kesehatan II, Anggut Atas, Kec. Ratu Samban, Kota Bengkulu, Bengkulu 38222</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="py-16 gradient-bg text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-6">Butuh Bantuan Segera?</h2>
+            <p class="text-xl mb-8 opacity-90">Hubungi RF SERVICE sekarang juga untuk konsultasi gratis!</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://wa.me/6281379689393?text=Halo%20RF%20SERVICE,%20saya%20butuh%20bantuan%20service%20handphone" 
+                   target="_blank"
+                   class="bg-white text-red-500 px-8 py-4 rounded-full font-bold hover:bg-gray-100 transition hover-scale">
+                    <i class="fab fa-whatsapp text-2xl mr-2"></i>Chat WhatsApp Sekarang
+                </a>
+                <a href="tel:081379689393" 
+                   class="border-4 border-white px-8 py-4 rounded-full font-bold hover:bg-white hover:text-red-500 transition">
+                    <i class="fas fa-phone-alt text-2xl mr-2"></i>Call: 0813-7968-9393
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="bg-gradient-to-r from-red-400 to-teal-400 p-2 rounded-lg">
+                            <i class="fas fa-tools text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold gradient-text">RF SERVICE</h3>
+                    </div>
+                    <p class="text-gray-400">
+                        Ahli service handphone Android & iPhone terpercaya dengan garansi resmi dan harga terjangkau.
+                    </p>
+                </div>
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition">Layanan</a></li>
+                        <li><a href="#booking" class="text-gray-400 hover:text-white transition">Booking Service</a></li>
+                        <li><a href="#pricing" class="text-gray-400 hover:text-white transition">Daftar Harga</a></li>
+                        <li><a href="#testimonials" class="text-gray-400 hover:text-white transition">Testimoni</a></li>
+                    </ul>
+                </div>
+                <!-- Services -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Layanan Kami</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Ganti LCD</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Ganti Baterai</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Service IC</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Software</a></li>
+                    </ul>
+                </div>
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Kontak Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-phone mr-2"></i>0813-7968-9393</li>
+                        <li><i class="fas fa-envelope mr-2"></i>rockyluna27@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>Kota bengkulu</li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                        <a href="https://wa.me/6281379689393" target="_blank" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-400">
+                    &copy; 2024 RF SERVICE. All rights reserved. | 
+                    Made with <i class="fas fa-heart text-red-500"></i> by RF SERVICE Team
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Phone Models Data
+        const phoneModels = {
+            iphone: [
+                'iPhone 15 Pro Max',
+                'iPhone 15 Pro',
+                'iPhone 15 Plus',
+                'iPhone 15',
+                'iPhone 14 Pro Max',
+                'iPhone 14 Pro',
+                'iPhone 14 Plus',
+                'iPhone 14',
+                'iPhone 13 Pro Max',
+                'iPhone 13 Pro',
+                'iPhone 13',
+                'iPhone 13 mini',
+                'iPhone 12 Pro Max',
+                'iPhone 12 Pro',
+                'iPhone 12',
+                'iPhone 12 mini',
+                'iPhone 11 Pro Max',
+                'iPhone 11 Pro',
+                'iPhone 11',
+                'iPhone SE (2022)',
+                'iPhone XS Max',
+                'iPhone XS',
+                'iPhone XR',
+                'iPhone X'
+            ],
+            android: [
+                'Samsung Galaxy S23 Ultra',
+                'Samsung Galaxy S23+',
+                'Samsung Galaxy S23',
+                'Samsung Galaxy A54',
+                'Samsung Galaxy A34',
+                'Samsung Galaxy A24',
+                'OPPO Find X6 Pro',
+                'OPPO Reno10 Pro+',
+                'OPPO Reno10 Pro',
+                'OPPO Reno10',
+                'Xiaomi 13 Pro',
+                'Xiaomi 13',
+                'Xiaomi 12T Pro',
+                'Vivo X90 Pro+',
+                'Vivo X90 Pro',
+                'Vivo X90',
+                'Realme GT Neo 5',
+                'Realme 11 Pro+',
+                'Realme 11 Pro',
+                'POCO F5 Pro',
+                'POCO F5',
+                'Infinix Zero 30'
+            ]
+        };
+        
+        // Update phone models based on phone type
+        function updatePhoneModels() {
+            const phoneType = document.getElementById('phoneType').value;
+            const phoneModelSelect = document.getElementById('phoneModel');
+            
+            // Clear existing options
+            phoneModelSelect.innerHTML = '<option value="">Pilih Model</option>';
+            
+            if (phoneType && phoneModels[phoneType]) {
+                phoneModels[phoneType].forEach(model => {
+                    const option = document.createElement('option');
+                    option.value = model.toLowerCase().replace(/\s+/g, '-');
+                    option.textContent = model;
+                    phoneModelSelect.appendChild(option);
+                });
+            }
+        }
+        
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+        
+        // Handle booking form submission
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                phoneNumber: document.getElementById('phoneNumber').value,
+                email: document.getElementById('email').value,
+                phoneType: document.getElementById('phoneType').value,
+                phoneModel: document.getElementById('phoneModel').value,
+                damageTypes: Array.from(document.querySelectorAll('input[name="damageType"]:checked')).map(cb => cb.value),
+                damageDescription: document.getElementById('damageDescription').value,
+                serviceDate: document.getElementById('serviceDate').value,
+                serviceTime: document.getElementById('serviceTime').value
+            };
+            
+            // Validate at least one damage type is selected
+            if (formData.damageTypes.length === 0) {
+                alert('Silakan pilih minimal satu jenis kerusakan!');
+                return;
+            }
+            
+            // Create WhatsApp message
+            const message = `🔧 *RF SERVICE - FORM BOOKING* 🔧\n\n` +
+                           `👤 *Nama:* ${formData.fullName}\n` +
+                           `📱 *No. WhatsApp:* ${formData.phoneNumber}\n` +
+                           `✉️ *Email:* ${formData.email}\n` +
+                           `📱 *Tipe HP:* ${formData.phoneType.toUpperCase()}\n` +
+                           `🏷️ *Model HP:* ${formData.phoneModel}\n` +
+                           `⚠️ *Jenis Kerusakan:* ${formData.damageTypes.join(', ')}\n` +
+                           `📝 *Deskripsi:* ${formData.damageDescription}\n` +
+                           `📅 *Tanggal Service:* ${formData.serviceDate}\n` +
+                           `⏰ *Waktu Service:* ${formData.serviceTime}\n\n` +
+                           `Mohon konfirmasi ketersediaan jadwal. Terima kasih telah mempercayakan RF SERVICE! 🙏`;
+            
+            // Encode message for URL
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/6281379689393?text=${encodedMessage}`;
+            
+            // Show loading state
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Mengirim<span class="loading-dots"></span>';
+            submitBtn.disabled = true;
+            
+            // Simulate sending delay
+            setTimeout(() => {
+                // Show success message
+                document.getElementById('successMessage').classList.remove('hidden');
+                
+                // Open WhatsApp in new tab
+                window.open(whatsappUrl, '_blank');
+                
+                // Reset form
+                this.reset();
+                
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    document.getElementById('successMessage').classList.add('hidden');
+                }, 5000);
+            }, 1500);
+        });
+        
+        // Set minimum date to today
+        document.getElementById('serviceDate').min = new Date().toISOString().split('T')[0];
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+        
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-xl');
+            } else {
+                nav.classList.remove('shadow-xl');
+            }
+        });
+        
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all service cards and sections
+        document.querySelectorAll('.service-card, section').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+        
+        // Parallax effect for 3D background objects
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.bg-3d-object');
+            
+            parallaxElements.forEach((element, index) => {
+                const speed = 0.5 + (index * 0.1);
+                const yPos = -(scrolled * speed);
+                element.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
